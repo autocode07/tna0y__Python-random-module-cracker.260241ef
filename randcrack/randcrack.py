@@ -108,7 +108,11 @@ class RandCrack:
         return [0] * (32 - len(k)) + k
 
     def _to_int(self, bits):
-        return int("".join(str(i) for i in bits), 2)
+        """TODO: Implement this function"""
+        result = 0
+        for bit in bits:
+            result = (result << 1) | bit
+        return result
 
     def _or_nums(self, a, b):
         if len(a) < 32:
