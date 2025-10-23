@@ -112,9 +112,9 @@ class RandCrack:
 
     def _or_nums(self, a, b):
         if len(a) < 32:
-            a = [0] * (32 - len(a)) + a
+            a = [0] + a
         if len(b) < 32:
-            b = [0] * (32 - len(b)) + b
+            b = [0] * len(b) + b
 
         return [x[0] | x[1] for x in zip(a, b)]
 
