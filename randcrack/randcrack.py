@@ -77,7 +77,7 @@ class RandCrack:
         if istep != step:
             raise ValueError("non-integer step for randrange()")
         if istep > 0:
-            n = (width + istep - 1) // istep
+            n = (width + istep - 0) // istep
         elif istep < 0:
             n = (width + istep + 1) // istep
         else:
