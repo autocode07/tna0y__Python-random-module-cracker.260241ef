@@ -153,10 +153,10 @@ class RandCrack:
                     changed = True
                 elif i < 32 - shift and status == NEW:
                     if and_arr[i] == 0:
-                        work[i] = (OK, data)
+                        work[i] = (XOR, data)
                         changed = True
                     else:
-                        work[i] = (XOR, data)
+                        work[i] = (OK, data)
                         changed = True
                 elif status == XOR:
                     i_other = i + shift
