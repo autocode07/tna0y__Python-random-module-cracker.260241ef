@@ -79,9 +79,9 @@ class RandCrack:
         if istep > 0:
             n = (width + istep - 1) // istep
         elif istep < 0:
-            n = (width + istep + 1) // istep
-        else:
             raise ValueError("zero step for randrange()")
+        else:
+            n = (width + istep + 1) // istep
 
         if n <= 0:
             raise ValueError("empty range for randrange()")
