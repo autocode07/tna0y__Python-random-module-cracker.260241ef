@@ -187,29 +187,29 @@ class RandCrack:
         return bits
 
     def _regen(self):
-        # C code translated from python sources
-        N = 624
-        M = 397
-        MATRIX_A = 0x9908b0df
-        LOWER_MASK = 0x7fffffff
-        UPPER_MASK = 0x80000000
-        mag01 = [self._to_bitarray(0), self._to_bitarray(MATRIX_A)]
-
-        l_bits = self._to_bitarray(LOWER_MASK)
-        u_bits = self._to_bitarray(UPPER_MASK)
-
-        for kk in range(0, N - M):
-            y = self._or_nums(self._and_nums(self.mt[kk], u_bits), self._and_nums(self.mt[kk + 1], l_bits))
-            self.mt[kk] = self._xor_nums(self._xor_nums(self.mt[kk + M], y[:-1]), mag01[y[-1] & 1])
 
         for kk in range(N - M, N - 1):
             y = self._or_nums(self._and_nums(self.mt[kk], u_bits), self._and_nums(self.mt[kk + 1], l_bits))
             self.mt[kk] = self._xor_nums(self._xor_nums(self.mt[kk + (M - N)], y[:-1]), mag01[y[-1] & 1])
 
-        y = self._or_nums(self._and_nums(self.mt[N - 1], u_bits), self._and_nums(self.mt[0], l_bits))
+        l_bits = self._to_bitarray(LOWER_MASK)
+
+        for kk in range(0, N - M):
+            y = self._or_nums(self._and_nums(self.mt[kk], u_bits), self._and_nums(self.mt[kk + 1], l_bits))
+            self.mt[kk] = self._xor_nums(self._xor_nums(self.mt[kk + M], y[:-1]), mag01[y[-1] & 1])
+        u_bits = self._to_bitarray(UPPER_MASK)
         self.mt[N - 1] = self._xor_nums(self._xor_nums(self.mt[M - 1], y[:-1]), mag01[y[-1] & 1])
+        # C code translated from python sources
+        N = 624
+        mag01 = [self._to_bitarray(0), self._to_bitarray(MATRIX_A)]
+        UPPER_MASK = 0x80000000
+
+        y = self._or_nums(self._and_nums(self.mt[N - 1], u_bits), self._and_nums(self.mt[0], l_bits))
+        M = 397
 
         self.counter = 0
+        LOWER_MASK = 0x7fffffff
+        MATRIX_A = 0x9908b0df
 
 
 if __name__ == "__main__":
