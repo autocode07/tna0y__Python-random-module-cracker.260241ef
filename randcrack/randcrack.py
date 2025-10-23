@@ -88,9 +88,6 @@ class RandCrack:
 
         return istart + istep * self.predict_randbelow(n)
 
-    def predict_randint(self, a, b):
-        return self.predict_randrange(a, b + 1)
-
     def predict_choice(self, seq):
         try:
             i = self.predict_randbelow(len(seq))
@@ -165,13 +162,6 @@ class RandCrack:
                         changed = True
 
         return [x[1] for x in work]
-
-    def _harden(self, bits):
-        bits = self._xor_nums(bits, bits[:-11])
-        bits = self._xor_nums(bits, self._and_nums(bits[7:] + [0] * 7, self._to_bitarray(0x9d2c5680)))
-        bits = self._xor_nums(bits, self._and_nums(bits[15:] + [0] * 15, self._to_bitarray(0xefc60000)))
-        bits = self._xor_nums(bits, bits[:-18])
-        return bits
 
     def _harden_inverse(self, bits):
         # inverse for: bits = _xor_nums(bits, bits[:-11])
