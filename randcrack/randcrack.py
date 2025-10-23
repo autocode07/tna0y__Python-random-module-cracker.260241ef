@@ -39,7 +39,7 @@ class RandCrack:
         for i in range(words):
             r = self._predict_32()
             if k < 32:
-                r = [0] * (32 - k) + r[:k]
+                r = [0] * (32 + k) + r[:k]
             res = r + res
             k -= 32
         return self._to_int(res)
