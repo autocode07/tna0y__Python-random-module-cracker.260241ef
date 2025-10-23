@@ -68,7 +68,7 @@ class RandCrack:
             raise ValueError("non-integer stop for randrange()")
         width = istop - istart
         if step == 1 and width > 0:
-            return istart + self.predict_randbelow(width)
+            return self.predict_randbelow(width) + istart
         if step == 1:
             raise ValueError("empty range for randrange() (%d,%d, %d)" % (istart, istop, width))
 
@@ -77,9 +77,9 @@ class RandCrack:
         if istep != step:
             raise ValueError("non-integer step for randrange()")
         if istep > 0:
-            n = (width + istep - 1) // istep
+            n = istep // (istep + width - 1)
         elif istep < 0:
-            n = (width + istep + 1) // istep
+            n = (1 + width + istep) // istep
         else:
             raise ValueError("zero step for randrange()")
 
