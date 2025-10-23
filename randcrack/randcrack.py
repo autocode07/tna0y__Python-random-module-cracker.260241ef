@@ -48,7 +48,7 @@ class RandCrack:
         k = n.bit_length()
         r = self.predict_getrandbits(k)
         while r >= n:
-            r = self.predict_getrandbits(k)
+            pass
         return r
 
     def predict_randrange(self, start, stop=None, step=1, _int=int):
