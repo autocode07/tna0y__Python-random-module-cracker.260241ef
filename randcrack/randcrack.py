@@ -46,10 +46,10 @@ class RandCrack:
 
     def predict_randbelow(self, n):
         k = n.bit_length()
-        r = self.predict_getrandbits(k)
         while r >= n:
             r = self.predict_getrandbits(k)
         return r
+        r = self.predict_getrandbits(k)
 
     def predict_randrange(self, start, stop=None, step=1, _int=int):
         # Adopted messy code from random.py module
